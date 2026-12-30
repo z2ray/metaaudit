@@ -1,0 +1,344 @@
+{
+  "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
+  "@graph": [
+    {
+      "type": "CreationInfo",
+      "@id": "_:creationinfo",
+      "specVersion": "3.0.1",
+      "created": "2026-01-01T00:00:00Z",
+      "createdBy": [
+        "https://spdx.org/spdxdocs/metaaudit-tool-bcafc502-0a21-5223-93e2-66fb80df632a"
+      ]
+    },
+    {
+      "type": "Tool",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-tool-bcafc502-0a21-5223-93e2-66fb80df632a",
+      "creationInfo": "_:creationinfo",
+      "name": "metaaudit",
+      "comment": "metaaudit 0.2.0"
+    },
+    {
+      "type": "SpdxDocument",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-document-6b0b150d-a3e2-572f-a991-f0aff4c0a76c",
+      "creationInfo": "_:creationinfo",
+      "profileConformance": [
+        "core",
+        "software",
+        "simpleLicensing"
+      ],
+      "rootElement": [
+        "https://spdx.org/spdxdocs/metaaudit-sbom-9aa0febc-0fe8-5f38-81e3-2b900b4e7626"
+      ],
+      "element": [
+        "https://spdx.org/spdxdocs/metaaudit-tool-bcafc502-0a21-5223-93e2-66fb80df632a",
+        "https://spdx.org/spdxdocs/metaaudit-sbom-9aa0febc-0fe8-5f38-81e3-2b900b4e7626",
+        "https://spdx.org/spdxdocs/metaaudit-package-8c467a5e-654d-5fc3-b22c-2cbb7fa9fd9b",
+        "https://spdx.org/spdxdocs/metaaudit-package-1bcc5f1c-2ec0-51cb-acb0-30f6ad64317f",
+        "https://spdx.org/spdxdocs/metaaudit-package-22ab26a4-c5aa-5bb8-bf41-ae6e1ca9d220",
+        "https://spdx.org/spdxdocs/metaaudit-license-expression-90f56221-62f4-5a39-8e67-5e2ff3022469",
+        "https://spdx.org/spdxdocs/metaaudit-license-expression-54c79338-32a9-5af4-8d35-78f6d2d5e157",
+        "https://spdx.org/spdxdocs/metaaudit-annotation-252d3f1e-578c-50c6-a4a5-cc31eceb08a6",
+        "https://spdx.org/spdxdocs/metaaudit-annotation-546f8f8c-1b6e-5590-8a27-b04d5be9aa32",
+        "https://spdx.org/spdxdocs/metaaudit-annotation-78d9979a-074b-5622-973c-023d5efabce2",
+        "https://spdx.org/spdxdocs/metaaudit-annotation-cfd7381e-2614-5264-925b-87dd89dec34d",
+        "https://spdx.org/spdxdocs/metaaudit-annotation-56f1ba8b-6fec-54d9-9e5c-7de2e05c3734",
+        "https://spdx.org/spdxdocs/metaaudit-annotation-bc3f23c9-febf-52e9-8727-d2fdafbec3f9",
+        "https://spdx.org/spdxdocs/metaaudit-annotation-b8bdb32d-573c-5f0e-8fd5-2974488b6779",
+        "https://spdx.org/spdxdocs/metaaudit-annotation-754ed2ac-8b74-59d0-967c-5964317f324a",
+        "https://spdx.org/spdxdocs/metaaudit-annotation-65b8d056-05e9-5c41-9713-ffb731aa2fdc",
+        "https://spdx.org/spdxdocs/metaaudit-annotation-804f833b-01c7-5738-b60d-26dc3327dac5",
+        "https://spdx.org/spdxdocs/metaaudit-annotation-53fe7368-ec8b-567c-8c32-6fb917269a8d",
+        "https://spdx.org/spdxdocs/metaaudit-annotation-ceabd81a-5bb3-573a-a2b0-d690e56a8ef9",
+        "https://spdx.org/spdxdocs/metaaudit-relationship-944e8aa7-a569-55e8-80f2-cc92277b5c94",
+        "https://spdx.org/spdxdocs/metaaudit-relationship-9616536a-7712-5bc3-a3ae-37298fe472ed",
+        "https://spdx.org/spdxdocs/metaaudit-relationship-9ec36f70-3ff1-504b-9678-fb82fe9882e8",
+        "https://spdx.org/spdxdocs/metaaudit-relationship-4100794b-e8b3-5a39-97d1-cf68726be9ff",
+        "https://spdx.org/spdxdocs/metaaudit-relationship-c6201c52-0409-5ac5-ac63-3fe90c7eb383",
+        "https://spdx.org/spdxdocs/metaaudit-relationship-897c0b6f-66ce-5ef1-81ec-0b7206b3c66a",
+        "https://spdx.org/spdxdocs/metaaudit-relationship-0a7b14a5-2b5e-5e5d-b865-05e261667ad5",
+        "https://spdx.org/spdxdocs/metaaudit-relationship-9ba66f65-268e-562f-a615-42188e4a58e2",
+        "https://spdx.org/spdxdocs/metaaudit-relationship-04313968-1644-59ee-a7a7-4a346ee6602a"
+      ]
+    },
+    {
+      "type": "software_Sbom",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-sbom-9aa0febc-0fe8-5f38-81e3-2b900b4e7626",
+      "creationInfo": "_:creationinfo",
+      "software_sbomType": [
+        "analyzed"
+      ],
+      "rootElement": [
+        "https://spdx.org/spdxdocs/metaaudit-package-8c467a5e-654d-5fc3-b22c-2cbb7fa9fd9b",
+        "https://spdx.org/spdxdocs/metaaudit-package-1bcc5f1c-2ec0-51cb-acb0-30f6ad64317f",
+        "https://spdx.org/spdxdocs/metaaudit-package-22ab26a4-c5aa-5bb8-bf41-ae6e1ca9d220"
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-package-8c467a5e-654d-5fc3-b22c-2cbb7fa9fd9b",
+      "creationInfo": "_:creationinfo",
+      "name": "requests",
+      "software_packageVersion": "2.32.3",
+      "software_packageUrl": "pkg:pypi/requests@2.32.3",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/requests@2.32.3"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-package-1bcc5f1c-2ec0-51cb-acb0-30f6ad64317f",
+      "creationInfo": "_:creationinfo",
+      "name": "lodash",
+      "software_packageVersion": "4.17.21",
+      "software_packageUrl": "pkg:npm/lodash@4.17.21",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:npm/lodash@4.17.21"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-package-22ab26a4-c5aa-5bb8-bf41-ae6e1ca9d220",
+      "creationInfo": "_:creationinfo",
+      "name": "serde",
+      "software_packageVersion": "1.0.219",
+      "software_packageUrl": "pkg:cargo/serde@1.0.219",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:cargo/serde@1.0.219"
+        }
+      ]
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-license-expression-90f56221-62f4-5a39-8e67-5e2ff3022469",
+      "creationInfo": "_:creationinfo",
+      "simplelicensing_licenseExpression": "MIT OR Apache-2.0"
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-license-expression-54c79338-32a9-5af4-8d35-78f6d2d5e157",
+      "creationInfo": "_:creationinfo",
+      "simplelicensing_licenseExpression": "Apache-2.0 AND MIT"
+    },
+    {
+      "type": "Annotation",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-annotation-252d3f1e-578c-50c6-a4a5-cc31eceb08a6",
+      "creationInfo": "_:creationinfo",
+      "annotationType": "other",
+      "contentType": "application/json",
+      "subject": "https://spdx.org/spdxdocs/metaaudit-package-8c467a5e-654d-5fc3-b22c-2cbb7fa9fd9b",
+      "statement": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"pypi:requests@2.32.3:license\", \"claim_type\": \"license\", \"claimed_value\": \"Apache-2.0\", \"confidence\": 0.95, \"details\": {\"declared_expression\": \"Apache-2.0\", \"detected\": [{\"confidence\": 0.95, \"file\": \"LICENSE\", \"spdx_id\": \"Apache-2.0\"}], \"detector\": \"builtin\", \"files\": [\"LICENSE\"]}, \"ecosystem\": \"pypi\", \"method\": {\"tool\": \"builtin-license-detector\", \"version\": \"0.2.0\"}, \"notes\": \"declared 'Apache-2.0' (Apache-2.0) agrees with detected Apache-2.0 in LICENSE\", \"observed_value\": \"Apache-2.0\", \"package\": \"requests\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://pypi.org/pypi/requests/2.32.3/json\"}, {\"kind\": \"tag\", \"url\": \"https://api.github.com/repos/psf/requests/tags?per_page=100&page=1\"}, {\"kind\": \"repository\", \"url\": \"https://api.github.com/repos/psf/requests/contents?ref=v2.32.3\"}, {\"kind\": \"repository\", \"url\": \"https://raw.githubusercontent.com/psf/requests/v2.32.3/LICENSE\"}], \"state\": \"match\", \"version\": \"2.32.3\"}"
+    },
+    {
+      "type": "Annotation",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-annotation-546f8f8c-1b6e-5590-8a27-b04d5be9aa32",
+      "creationInfo": "_:creationinfo",
+      "annotationType": "other",
+      "contentType": "application/json",
+      "subject": "https://spdx.org/spdxdocs/metaaudit-package-8c467a5e-654d-5fc3-b22c-2cbb7fa9fd9b",
+      "statement": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"pypi:requests@2.32.3:repository\", \"claim_type\": \"repository\", \"claimed_value\": \"https://github.com/psf/requests\", \"confidence\": 1.0, \"details\": {\"archived\": false, \"default_branch\": \"main\"}, \"ecosystem\": \"pypi\", \"method\": {\"tool\": \"github-api\", \"version\": \"0.2.0\"}, \"notes\": \"repository exists at https://github.com/psf/requests\", \"observed_value\": \"https://github.com/psf/requests\", \"package\": \"requests\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://pypi.org/pypi/requests/2.32.3/json\"}, {\"kind\": \"repository\", \"url\": \"https://api.github.com/repos/psf/requests\"}], \"state\": \"match\", \"version\": \"2.32.3\"}"
+    },
+    {
+      "type": "Annotation",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-annotation-78d9979a-074b-5622-973c-023d5efabce2",
+      "creationInfo": "_:creationinfo",
+      "annotationType": "other",
+      "contentType": "application/json",
+      "subject": "https://spdx.org/spdxdocs/metaaudit-package-8c467a5e-654d-5fc3-b22c-2cbb7fa9fd9b",
+      "statement": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"pypi:requests@2.32.3:version_tag\", \"claim_type\": \"version_tag\", \"claimed_value\": \"2.32.3\", \"confidence\": 1.0, \"details\": {\"tag\": \"v2.32.3\", \"tag_url\": \"https://github.com/psf/requests/releases/tag/v2.32.3\", \"tags_listed\": 162, \"truncated\": false}, \"ecosystem\": \"pypi\", \"method\": {\"tool\": \"github-api\", \"version\": \"0.2.0\"}, \"notes\": \"tag 'v2.32.3' exists in https://github.com/psf/requests\", \"observed_value\": \"v2.32.3\", \"package\": \"requests\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://pypi.org/pypi/requests/2.32.3/json\"}, {\"kind\": \"tag\", \"url\": \"https://api.github.com/repos/psf/requests/tags?per_page=100&page=1\"}], \"state\": \"match\", \"version\": \"2.32.3\"}"
+    },
+    {
+      "type": "Annotation",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-annotation-cfd7381e-2614-5264-925b-87dd89dec34d",
+      "creationInfo": "_:creationinfo",
+      "annotationType": "other",
+      "contentType": "application/json",
+      "subject": "https://spdx.org/spdxdocs/metaaudit-package-8c467a5e-654d-5fc3-b22c-2cbb7fa9fd9b",
+      "statement": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"pypi:requests@2.32.3:provenance_attestation\", \"claim_type\": \"provenance_attestation\", \"claimed_value\": null, \"confidence\": 0.9, \"ecosystem\": \"pypi\", \"method\": {\"tool\": \"attestation-fetch\", \"version\": \"0.2.0\"}, \"notes\": \"pypi registry publishes no attestation for requests@2.32.3; absence is not a mismatch\", \"observed_value\": \"no attestation published\", \"package\": \"requests\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://pypi.org/pypi/requests/2.32.3/json\"}], \"state\": \"unavailable\", \"version\": \"2.32.3\"}"
+    },
+    {
+      "type": "Annotation",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-annotation-56f1ba8b-6fec-54d9-9e5c-7de2e05c3734",
+      "creationInfo": "_:creationinfo",
+      "annotationType": "other",
+      "contentType": "application/json",
+      "subject": "https://spdx.org/spdxdocs/metaaudit-package-1bcc5f1c-2ec0-51cb-acb0-30f6ad64317f",
+      "statement": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"npm:lodash@4.17.21:license\", \"claim_type\": \"license\", \"claimed_value\": \"MIT\", \"confidence\": 0.95, \"details\": {\"declared_expression\": \"MIT\", \"detected\": [{\"confidence\": 0.95, \"file\": \"LICENSE\", \"spdx_id\": \"MIT\"}], \"detector\": \"builtin\", \"files\": [\"LICENSE\"]}, \"ecosystem\": \"npm\", \"method\": {\"tool\": \"builtin-license-detector\", \"version\": \"0.2.0\"}, \"notes\": \"declared 'MIT' (MIT) agrees with detected MIT in LICENSE\", \"observed_value\": \"MIT\", \"package\": \"lodash\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://registry.npmjs.org/lodash/4.17.21\"}, {\"kind\": \"tag\", \"url\": \"https://api.github.com/repos/lodash/lodash/tags?per_page=100&page=1\"}, {\"kind\": \"repository\", \"url\": \"https://api.github.com/repos/lodash/lodash/contents?ref=4.17.21\"}, {\"kind\": \"repository\", \"url\": \"https://raw.githubusercontent.com/lodash/lodash/4.17.21/LICENSE\"}], \"state\": \"match\", \"version\": \"4.17.21\"}"
+    },
+    {
+      "type": "Annotation",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-annotation-bc3f23c9-febf-52e9-8727-d2fdafbec3f9",
+      "creationInfo": "_:creationinfo",
+      "annotationType": "other",
+      "contentType": "application/json",
+      "subject": "https://spdx.org/spdxdocs/metaaudit-package-1bcc5f1c-2ec0-51cb-acb0-30f6ad64317f",
+      "statement": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"npm:lodash@4.17.21:repository\", \"claim_type\": \"repository\", \"claimed_value\": \"git+https://github.com/lodash/lodash.git\", \"confidence\": 1.0, \"details\": {\"archived\": false, \"default_branch\": \"main\"}, \"ecosystem\": \"npm\", \"method\": {\"tool\": \"github-api\", \"version\": \"0.2.0\"}, \"notes\": \"repository exists at https://github.com/lodash/lodash\", \"observed_value\": \"https://github.com/lodash/lodash\", \"package\": \"lodash\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://registry.npmjs.org/lodash/4.17.21\"}, {\"kind\": \"repository\", \"url\": \"https://api.github.com/repos/lodash/lodash\"}], \"state\": \"match\", \"version\": \"4.17.21\"}"
+    },
+    {
+      "type": "Annotation",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-annotation-b8bdb32d-573c-5f0e-8fd5-2974488b6779",
+      "creationInfo": "_:creationinfo",
+      "annotationType": "other",
+      "contentType": "application/json",
+      "subject": "https://spdx.org/spdxdocs/metaaudit-package-1bcc5f1c-2ec0-51cb-acb0-30f6ad64317f",
+      "statement": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"npm:lodash@4.17.21:version_tag\", \"claim_type\": \"version_tag\", \"claimed_value\": \"4.17.21\", \"confidence\": 0.8, \"details\": {\"tag\": \"4.17.21\", \"tag_url\": \"https://github.com/lodash/lodash/releases/tag/4.17.21\", \"tags_listed\": 300, \"truncated\": true}, \"ecosystem\": \"npm\", \"method\": {\"tool\": \"github-api\", \"version\": \"0.2.0\"}, \"notes\": \"tag '4.17.21' exists in https://github.com/lodash/lodash\", \"observed_value\": \"4.17.21\", \"package\": \"lodash\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://registry.npmjs.org/lodash/4.17.21\"}, {\"kind\": \"tag\", \"url\": \"https://api.github.com/repos/lodash/lodash/tags?per_page=100&page=1\"}], \"state\": \"match\", \"version\": \"4.17.21\"}"
+    },
+    {
+      "type": "Annotation",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-annotation-754ed2ac-8b74-59d0-967c-5964317f324a",
+      "creationInfo": "_:creationinfo",
+      "annotationType": "other",
+      "contentType": "application/json",
+      "subject": "https://spdx.org/spdxdocs/metaaudit-package-1bcc5f1c-2ec0-51cb-acb0-30f6ad64317f",
+      "statement": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"npm:lodash@4.17.21:provenance_attestation\", \"claim_type\": \"provenance_attestation\", \"claimed_value\": null, \"confidence\": 0.9, \"ecosystem\": \"npm\", \"method\": {\"tool\": \"attestation-fetch\", \"version\": \"0.2.0\"}, \"notes\": \"npm registry publishes no attestation for lodash@4.17.21; absence is not a mismatch\", \"observed_value\": \"no attestation published\", \"package\": \"lodash\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://registry.npmjs.org/lodash/4.17.21\"}], \"state\": \"unavailable\", \"version\": \"4.17.21\"}"
+    },
+    {
+      "type": "Annotation",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-annotation-65b8d056-05e9-5c41-9713-ffb731aa2fdc",
+      "creationInfo": "_:creationinfo",
+      "annotationType": "other",
+      "contentType": "application/json",
+      "subject": "https://spdx.org/spdxdocs/metaaudit-package-22ab26a4-c5aa-5bb8-bf41-ae6e1ca9d220",
+      "statement": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"crates:serde@1.0.219:license\", \"claim_type\": \"license\", \"claimed_value\": \"MIT OR Apache-2.0\", \"confidence\": 0.95, \"details\": {\"declared_expression\": \"MIT OR Apache-2.0\", \"detected\": [{\"confidence\": 0.95, \"file\": \"LICENSE-APACHE\", \"spdx_id\": \"Apache-2.0\"}, {\"confidence\": 0.95, \"file\": \"LICENSE-MIT\", \"spdx_id\": \"MIT\"}], \"detector\": \"builtin\", \"files\": [\"LICENSE-APACHE\", \"LICENSE-MIT\"]}, \"ecosystem\": \"crates\", \"method\": {\"tool\": \"builtin-license-detector\", \"version\": \"0.2.0\"}, \"notes\": \"declared 'MIT OR Apache-2.0' (MIT OR Apache-2.0) agrees with detected Apache-2.0, MIT in LICENSE-APACHE, LICENSE-MIT\", \"observed_value\": \"Apache-2.0, MIT\", \"package\": \"serde\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://crates.io/api/v1/crates/serde/1.0.219\"}, {\"kind\": \"tag\", \"url\": \"https://api.github.com/repos/serde-rs/serde/tags?per_page=100&page=1\"}, {\"kind\": \"repository\", \"url\": \"https://api.github.com/repos/serde-rs/serde/contents?ref=v1.0.219\"}, {\"kind\": \"repository\", \"url\": \"https://raw.githubusercontent.com/serde-rs/serde/v1.0.219/LICENSE-APACHE\"}, {\"kind\": \"repository\", \"url\": \"https://raw.githubusercontent.com/serde-rs/serde/v1.0.219/LICENSE-MIT\"}], \"state\": \"match\", \"version\": \"1.0.219\"}"
+    },
+    {
+      "type": "Annotation",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-annotation-804f833b-01c7-5738-b60d-26dc3327dac5",
+      "creationInfo": "_:creationinfo",
+      "annotationType": "other",
+      "contentType": "application/json",
+      "subject": "https://spdx.org/spdxdocs/metaaudit-package-22ab26a4-c5aa-5bb8-bf41-ae6e1ca9d220",
+      "statement": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"crates:serde@1.0.219:repository\", \"claim_type\": \"repository\", \"claimed_value\": \"https://github.com/serde-rs/serde\", \"confidence\": 1.0, \"details\": {\"archived\": false, \"default_branch\": \"master\"}, \"ecosystem\": \"crates\", \"method\": {\"tool\": \"github-api\", \"version\": \"0.2.0\"}, \"notes\": \"repository exists at https://github.com/serde-rs/serde\", \"observed_value\": \"https://github.com/serde-rs/serde\", \"package\": \"serde\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://crates.io/api/v1/crates/serde/1.0.219\"}, {\"kind\": \"repository\", \"url\": \"https://api.github.com/repos/serde-rs/serde\"}], \"state\": \"match\", \"version\": \"1.0.219\"}"
+    },
+    {
+      "type": "Annotation",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-annotation-53fe7368-ec8b-567c-8c32-6fb917269a8d",
+      "creationInfo": "_:creationinfo",
+      "annotationType": "other",
+      "contentType": "application/json",
+      "subject": "https://spdx.org/spdxdocs/metaaudit-package-22ab26a4-c5aa-5bb8-bf41-ae6e1ca9d220",
+      "statement": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"crates:serde@1.0.219:version_tag\", \"claim_type\": \"version_tag\", \"claimed_value\": \"1.0.219\", \"confidence\": 0.8, \"details\": {\"tag\": \"v1.0.219\", \"tag_url\": \"https://github.com/serde-rs/serde/releases/tag/v1.0.219\", \"tags_listed\": 300, \"truncated\": true}, \"ecosystem\": \"crates\", \"method\": {\"tool\": \"github-api\", \"version\": \"0.2.0\"}, \"notes\": \"tag 'v1.0.219' exists in https://github.com/serde-rs/serde\", \"observed_value\": \"v1.0.219\", \"package\": \"serde\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://crates.io/api/v1/crates/serde/1.0.219\"}, {\"kind\": \"tag\", \"url\": \"https://api.github.com/repos/serde-rs/serde/tags?per_page=100&page=1\"}], \"state\": \"match\", \"version\": \"1.0.219\"}"
+    },
+    {
+      "type": "Annotation",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-annotation-ceabd81a-5bb3-573a-a2b0-d690e56a8ef9",
+      "creationInfo": "_:creationinfo",
+      "annotationType": "other",
+      "contentType": "application/json",
+      "subject": "https://spdx.org/spdxdocs/metaaudit-package-22ab26a4-c5aa-5bb8-bf41-ae6e1ca9d220",
+      "statement": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"crates:serde@1.0.219:provenance_attestation\", \"claim_type\": \"provenance_attestation\", \"claimed_value\": null, \"confidence\": 1.0, \"ecosystem\": \"crates\", \"method\": {\"tool\": \"attestation-fetch\", \"version\": \"0.2.0\"}, \"notes\": \"crates publishes no provenance attestation mechanism; absence is not a mismatch\", \"observed_value\": \"no attestation mechanism\", \"package\": \"serde\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://crates.io/api/v1/crates/serde/1.0.219\"}], \"state\": \"unavailable\", \"version\": \"1.0.219\"}"
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-relationship-944e8aa7-a569-55e8-80f2-cc92277b5c94",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "contains",
+      "from": "https://spdx.org/spdxdocs/metaaudit-sbom-9aa0febc-0fe8-5f38-81e3-2b900b4e7626",
+      "to": [
+        "https://spdx.org/spdxdocs/metaaudit-package-8c467a5e-654d-5fc3-b22c-2cbb7fa9fd9b"
+      ],
+      "description": "SBOM contains pkg:pypi/requests@2.32.3"
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-relationship-9616536a-7712-5bc3-a3ae-37298fe472ed",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "hasDeclaredLicense",
+      "from": "https://spdx.org/spdxdocs/metaaudit-package-8c467a5e-654d-5fc3-b22c-2cbb7fa9fd9b",
+      "to": [
+        "https://spdx.org/licenses/Apache-2.0"
+      ],
+      "description": "pkg:pypi/requests@2.32.3 declares Apache-2.0"
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-relationship-9ec36f70-3ff1-504b-9678-fb82fe9882e8",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "hasConcludedLicense",
+      "from": "https://spdx.org/spdxdocs/metaaudit-package-8c467a5e-654d-5fc3-b22c-2cbb7fa9fd9b",
+      "to": [
+        "https://spdx.org/licenses/Apache-2.0"
+      ],
+      "description": "pkg:pypi/requests@2.32.3 concluded Apache-2.0"
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-relationship-4100794b-e8b3-5a39-97d1-cf68726be9ff",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "contains",
+      "from": "https://spdx.org/spdxdocs/metaaudit-sbom-9aa0febc-0fe8-5f38-81e3-2b900b4e7626",
+      "to": [
+        "https://spdx.org/spdxdocs/metaaudit-package-1bcc5f1c-2ec0-51cb-acb0-30f6ad64317f"
+      ],
+      "description": "SBOM contains pkg:npm/lodash@4.17.21"
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-relationship-c6201c52-0409-5ac5-ac63-3fe90c7eb383",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "hasDeclaredLicense",
+      "from": "https://spdx.org/spdxdocs/metaaudit-package-1bcc5f1c-2ec0-51cb-acb0-30f6ad64317f",
+      "to": [
+        "https://spdx.org/licenses/MIT"
+      ],
+      "description": "pkg:npm/lodash@4.17.21 declares MIT"
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-relationship-897c0b6f-66ce-5ef1-81ec-0b7206b3c66a",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "hasConcludedLicense",
+      "from": "https://spdx.org/spdxdocs/metaaudit-package-1bcc5f1c-2ec0-51cb-acb0-30f6ad64317f",
+      "to": [
+        "https://spdx.org/licenses/MIT"
+      ],
+      "description": "pkg:npm/lodash@4.17.21 concluded MIT"
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-relationship-0a7b14a5-2b5e-5e5d-b865-05e261667ad5",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "contains",
+      "from": "https://spdx.org/spdxdocs/metaaudit-sbom-9aa0febc-0fe8-5f38-81e3-2b900b4e7626",
+      "to": [
+        "https://spdx.org/spdxdocs/metaaudit-package-22ab26a4-c5aa-5bb8-bf41-ae6e1ca9d220"
+      ],
+      "description": "SBOM contains pkg:cargo/serde@1.0.219"
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-relationship-9ba66f65-268e-562f-a615-42188e4a58e2",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "hasDeclaredLicense",
+      "from": "https://spdx.org/spdxdocs/metaaudit-package-22ab26a4-c5aa-5bb8-bf41-ae6e1ca9d220",
+      "to": [
+        "https://spdx.org/spdxdocs/metaaudit-license-expression-90f56221-62f4-5a39-8e67-5e2ff3022469"
+      ],
+      "description": "pkg:cargo/serde@1.0.219 declares MIT OR Apache-2.0"
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/metaaudit-relationship-04313968-1644-59ee-a7a7-4a346ee6602a",
+      "creationInfo": "_:creationinfo",
+      "relationshipType": "hasConcludedLicense",
+      "from": "https://spdx.org/spdxdocs/metaaudit-package-22ab26a4-c5aa-5bb8-bf41-ae6e1ca9d220",
+      "to": [
+        "https://spdx.org/spdxdocs/metaaudit-license-expression-54c79338-32a9-5af4-8d35-78f6d2d5e157"
+      ],
+      "description": "pkg:cargo/serde@1.0.219 concluded Apache-2.0 AND MIT"
+    }
+  ]
+}

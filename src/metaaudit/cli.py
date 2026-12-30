@@ -1,4 +1,4 @@
-"""Command line interface: ``metaaudit audit``, ``metaaudit bundle fetch``, ``metaaudit checks``."""
+"""Command line interface: ``metaaudit audit``, ``metaaudit sbom``, ``metaaudit bundle fetch``, ``metaaudit checks``."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from metaaudit import __version__
 from metaaudit.audit import run_audit
 from metaaudit.bundle import fetch_bundle, open_bundle
 from metaaudit.checks import CHECKS, resolve_checks
+from metaaudit.emitters import SPECS, emit_sbom
 from metaaudit.http import HttpClient, default_cache_dir
 from metaaudit.model import EvidenceRecord
 from metaaudit.store import ResponseStore
@@ -81,6 +82,24 @@ def build_parser() -> argparse.ArgumentParser:
 
     checks_parser = subparsers.add_parser("checks", help="list available checks")
     checks_parser.set_defaults(handler=_cmd_checks)
+
+    sbom_parser = subparsers.add_parser("sbom", help="audit targets and emit a CycloneDX or SPDX SBOM")
+    _add_target_options(sbom_parser)
+    sbom_parser.add_argument(
+        "--spec",
+        choices=SPECS,
+        default="cyclonedx-1.6",
+        help="SBOM specification (default: cyclonedx-1.6)",
+    )
+    sbom_parser.add_argument("-o", "--out", metavar="FILE", help="write the SBOM to FILE (default: stdout)")
+    sbom_parser.add_argument(
+        "--offline", metavar="BUNDLE_DIR", help="read responses from a bundle instead of the network"
+    )
+    sbom_parser.add_argument(
+        "--cache-dir", metavar="DIR", help="HTTP cache directory (default: platform cache directory)"
+    )
+    sbom_parser.add_argument("--no-cache", action="store_true", help="do not read or write the HTTP cache")
+    sbom_parser.set_defaults(handler=_cmd_sbom)
     return parser
 
 
@@ -201,6 +220,44 @@ def _cmd_bundle_fetch(args: argparse.Namespace) -> int:
     if result.records:
         print(_summary(result.records), file=sys.stderr)
     return _exit_code(result.records, [error.target for error in result.errors])
+
+
+def _cmd_sbom(args: argparse.Namespace) -> int:
+    targets = _collect_targets(args)
+    if not targets:
+        raise CliError("no targets given: pass e.g. pypi:requests@2.32.3 or --input targets.txt")
+    checks = _select_checks(args.checks)
+    offline: ResponseStore | None = None
+    if args.offline:
+        try:
+            offline = open_bundle(Path(args.offline))
+        except (FileNotFoundError, ValueError) as exc:
+            raise CliError(str(exc)) from exc
+    cache: ResponseStore | None = None
+    if offline is None and not args.no_cache:
+        try:
+            cache = ResponseStore.open(Path(args.cache_dir) if args.cache_dir else default_cache_dir(), create=True)
+        except (OSError, ValueError) as exc:
+            raise CliError(f"cannot use cache directory: {exc}") from exc
+    http = HttpClient(timeout=args.timeout, cache=cache, offline=offline)
+    records, errors = run_audit(targets, checks, http=http, detector=args.license_detector)
+    for error in errors:
+        print(f"metaaudit: error: {error.target}: {error.message}", file=sys.stderr)
+    if errors and not records:
+        return EXIT_ERROR
+    document = emit_sbom(records, args.spec)
+    rendered = json.dumps(document, indent=2, ensure_ascii=False) + "\n"
+    if args.out:
+        try:
+            Path(args.out).write_text(rendered, encoding="utf-8", newline="\n")
+        except OSError as exc:
+            raise CliError(f"cannot write {args.out}: {exc}") from exc
+        print(f"wrote {args.spec} SBOM to {args.out}", file=sys.stderr)
+    else:
+        sys.stdout.write(rendered)
+    if records:
+        print(_summary(records), file=sys.stderr)
+    return _exit_code(records, [error.target for error in errors])
 
 
 def _cmd_checks(args: argparse.Namespace) -> int:

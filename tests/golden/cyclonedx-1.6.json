@@ -1,0 +1,734 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:e7480cc0-6c14-5b81-984b-0488568c9549",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-01-01T00:00:00Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "metaaudit",
+          "version": "0.2.0"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "metaaudit:audit:summary",
+        "value": "12 claims checked: 9 match, 0 mismatch, 3 unavailable"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/requests@2.32.3",
+      "name": "requests",
+      "version": "2.32.3",
+      "purl": "pkg:pypi/requests@2.32.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "metaaudit:claim:license:claim_id",
+          "value": "pypi:requests@2.32.3:license"
+        },
+        {
+          "name": "metaaudit:claim:license:state",
+          "value": "match"
+        },
+        {
+          "name": "metaaudit:claim:license:confidence",
+          "value": "0.95"
+        },
+        {
+          "name": "metaaudit:claim:license:checked_at",
+          "value": "2026-01-01T00:00:00Z"
+        },
+        {
+          "name": "metaaudit:claim:license:method",
+          "value": "builtin-license-detector 0.2.0"
+        },
+        {
+          "name": "metaaudit:claim:license:claimed",
+          "value": "Apache-2.0"
+        },
+        {
+          "name": "metaaudit:claim:license:observed",
+          "value": "Apache-2.0"
+        },
+        {
+          "name": "metaaudit:claim:license:source:registry",
+          "value": "https://pypi.org/pypi/requests/2.32.3/json"
+        },
+        {
+          "name": "metaaudit:claim:license:source:tag",
+          "value": "https://api.github.com/repos/psf/requests/tags?per_page=100&page=1"
+        },
+        {
+          "name": "metaaudit:claim:license:source:repository",
+          "value": "https://api.github.com/repos/psf/requests/contents?ref=v2.32.3"
+        },
+        {
+          "name": "metaaudit:claim:license:source:repository",
+          "value": "https://raw.githubusercontent.com/psf/requests/v2.32.3/LICENSE"
+        },
+        {
+          "name": "metaaudit:claim:license:notes",
+          "value": "declared 'Apache-2.0' (Apache-2.0) agrees with detected Apache-2.0 in LICENSE"
+        },
+        {
+          "name": "metaaudit:claim:repository:claim_id",
+          "value": "pypi:requests@2.32.3:repository"
+        },
+        {
+          "name": "metaaudit:claim:repository:state",
+          "value": "match"
+        },
+        {
+          "name": "metaaudit:claim:repository:confidence",
+          "value": "1.0"
+        },
+        {
+          "name": "metaaudit:claim:repository:checked_at",
+          "value": "2026-01-01T00:00:00Z"
+        },
+        {
+          "name": "metaaudit:claim:repository:method",
+          "value": "github-api 0.2.0"
+        },
+        {
+          "name": "metaaudit:claim:repository:claimed",
+          "value": "https://github.com/psf/requests"
+        },
+        {
+          "name": "metaaudit:claim:repository:observed",
+          "value": "https://github.com/psf/requests"
+        },
+        {
+          "name": "metaaudit:claim:repository:source:registry",
+          "value": "https://pypi.org/pypi/requests/2.32.3/json"
+        },
+        {
+          "name": "metaaudit:claim:repository:source:repository",
+          "value": "https://api.github.com/repos/psf/requests"
+        },
+        {
+          "name": "metaaudit:claim:repository:notes",
+          "value": "repository exists at https://github.com/psf/requests"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:claim_id",
+          "value": "pypi:requests@2.32.3:version_tag"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:state",
+          "value": "match"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:confidence",
+          "value": "1.0"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:checked_at",
+          "value": "2026-01-01T00:00:00Z"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:method",
+          "value": "github-api 0.2.0"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:claimed",
+          "value": "2.32.3"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:observed",
+          "value": "v2.32.3"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:source:registry",
+          "value": "https://pypi.org/pypi/requests/2.32.3/json"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:source:tag",
+          "value": "https://api.github.com/repos/psf/requests/tags?per_page=100&page=1"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:notes",
+          "value": "tag 'v2.32.3' exists in https://github.com/psf/requests"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:claim_id",
+          "value": "pypi:requests@2.32.3:provenance_attestation"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:state",
+          "value": "unavailable"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:confidence",
+          "value": "0.9"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:checked_at",
+          "value": "2026-01-01T00:00:00Z"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:method",
+          "value": "attestation-fetch 0.2.0"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:observed",
+          "value": "no attestation published"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:source:registry",
+          "value": "https://pypi.org/pypi/requests/2.32.3/json"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:notes",
+          "value": "pypi registry publishes no attestation for requests@2.32.3; absence is not a mismatch"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/lodash@4.17.21",
+      "name": "lodash",
+      "version": "4.17.21",
+      "purl": "pkg:npm/lodash@4.17.21",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "metaaudit:claim:license:claim_id",
+          "value": "npm:lodash@4.17.21:license"
+        },
+        {
+          "name": "metaaudit:claim:license:state",
+          "value": "match"
+        },
+        {
+          "name": "metaaudit:claim:license:confidence",
+          "value": "0.95"
+        },
+        {
+          "name": "metaaudit:claim:license:checked_at",
+          "value": "2026-01-01T00:00:00Z"
+        },
+        {
+          "name": "metaaudit:claim:license:method",
+          "value": "builtin-license-detector 0.2.0"
+        },
+        {
+          "name": "metaaudit:claim:license:claimed",
+          "value": "MIT"
+        },
+        {
+          "name": "metaaudit:claim:license:observed",
+          "value": "MIT"
+        },
+        {
+          "name": "metaaudit:claim:license:source:registry",
+          "value": "https://registry.npmjs.org/lodash/4.17.21"
+        },
+        {
+          "name": "metaaudit:claim:license:source:tag",
+          "value": "https://api.github.com/repos/lodash/lodash/tags?per_page=100&page=1"
+        },
+        {
+          "name": "metaaudit:claim:license:source:repository",
+          "value": "https://api.github.com/repos/lodash/lodash/contents?ref=4.17.21"
+        },
+        {
+          "name": "metaaudit:claim:license:source:repository",
+          "value": "https://raw.githubusercontent.com/lodash/lodash/4.17.21/LICENSE"
+        },
+        {
+          "name": "metaaudit:claim:license:notes",
+          "value": "declared 'MIT' (MIT) agrees with detected MIT in LICENSE"
+        },
+        {
+          "name": "metaaudit:claim:repository:claim_id",
+          "value": "npm:lodash@4.17.21:repository"
+        },
+        {
+          "name": "metaaudit:claim:repository:state",
+          "value": "match"
+        },
+        {
+          "name": "metaaudit:claim:repository:confidence",
+          "value": "1.0"
+        },
+        {
+          "name": "metaaudit:claim:repository:checked_at",
+          "value": "2026-01-01T00:00:00Z"
+        },
+        {
+          "name": "metaaudit:claim:repository:method",
+          "value": "github-api 0.2.0"
+        },
+        {
+          "name": "metaaudit:claim:repository:claimed",
+          "value": "git+https://github.com/lodash/lodash.git"
+        },
+        {
+          "name": "metaaudit:claim:repository:observed",
+          "value": "https://github.com/lodash/lodash"
+        },
+        {
+          "name": "metaaudit:claim:repository:source:registry",
+          "value": "https://registry.npmjs.org/lodash/4.17.21"
+        },
+        {
+          "name": "metaaudit:claim:repository:source:repository",
+          "value": "https://api.github.com/repos/lodash/lodash"
+        },
+        {
+          "name": "metaaudit:claim:repository:notes",
+          "value": "repository exists at https://github.com/lodash/lodash"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:claim_id",
+          "value": "npm:lodash@4.17.21:version_tag"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:state",
+          "value": "match"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:confidence",
+          "value": "0.8"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:checked_at",
+          "value": "2026-01-01T00:00:00Z"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:method",
+          "value": "github-api 0.2.0"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:claimed",
+          "value": "4.17.21"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:observed",
+          "value": "4.17.21"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:source:registry",
+          "value": "https://registry.npmjs.org/lodash/4.17.21"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:source:tag",
+          "value": "https://api.github.com/repos/lodash/lodash/tags?per_page=100&page=1"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:notes",
+          "value": "tag '4.17.21' exists in https://github.com/lodash/lodash"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:claim_id",
+          "value": "npm:lodash@4.17.21:provenance_attestation"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:state",
+          "value": "unavailable"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:confidence",
+          "value": "0.9"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:checked_at",
+          "value": "2026-01-01T00:00:00Z"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:method",
+          "value": "attestation-fetch 0.2.0"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:observed",
+          "value": "no attestation published"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:source:registry",
+          "value": "https://registry.npmjs.org/lodash/4.17.21"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:notes",
+          "value": "npm registry publishes no attestation for lodash@4.17.21; absence is not a mismatch"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/serde@1.0.219",
+      "name": "serde",
+      "version": "1.0.219",
+      "purl": "pkg:cargo/serde@1.0.219",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "metaaudit:claim:license:claim_id",
+          "value": "crates:serde@1.0.219:license"
+        },
+        {
+          "name": "metaaudit:claim:license:state",
+          "value": "match"
+        },
+        {
+          "name": "metaaudit:claim:license:confidence",
+          "value": "0.95"
+        },
+        {
+          "name": "metaaudit:claim:license:checked_at",
+          "value": "2026-01-01T00:00:00Z"
+        },
+        {
+          "name": "metaaudit:claim:license:method",
+          "value": "builtin-license-detector 0.2.0"
+        },
+        {
+          "name": "metaaudit:claim:license:claimed",
+          "value": "MIT OR Apache-2.0"
+        },
+        {
+          "name": "metaaudit:claim:license:observed",
+          "value": "Apache-2.0, MIT"
+        },
+        {
+          "name": "metaaudit:claim:license:source:registry",
+          "value": "https://crates.io/api/v1/crates/serde/1.0.219"
+        },
+        {
+          "name": "metaaudit:claim:license:source:tag",
+          "value": "https://api.github.com/repos/serde-rs/serde/tags?per_page=100&page=1"
+        },
+        {
+          "name": "metaaudit:claim:license:source:repository",
+          "value": "https://api.github.com/repos/serde-rs/serde/contents?ref=v1.0.219"
+        },
+        {
+          "name": "metaaudit:claim:license:source:repository",
+          "value": "https://raw.githubusercontent.com/serde-rs/serde/v1.0.219/LICENSE-APACHE"
+        },
+        {
+          "name": "metaaudit:claim:license:source:repository",
+          "value": "https://raw.githubusercontent.com/serde-rs/serde/v1.0.219/LICENSE-MIT"
+        },
+        {
+          "name": "metaaudit:claim:license:notes",
+          "value": "declared 'MIT OR Apache-2.0' (MIT OR Apache-2.0) agrees with detected Apache-2.0, MIT in LICENSE-APACHE, LICENSE-MIT"
+        },
+        {
+          "name": "metaaudit:claim:repository:claim_id",
+          "value": "crates:serde@1.0.219:repository"
+        },
+        {
+          "name": "metaaudit:claim:repository:state",
+          "value": "match"
+        },
+        {
+          "name": "metaaudit:claim:repository:confidence",
+          "value": "1.0"
+        },
+        {
+          "name": "metaaudit:claim:repository:checked_at",
+          "value": "2026-01-01T00:00:00Z"
+        },
+        {
+          "name": "metaaudit:claim:repository:method",
+          "value": "github-api 0.2.0"
+        },
+        {
+          "name": "metaaudit:claim:repository:claimed",
+          "value": "https://github.com/serde-rs/serde"
+        },
+        {
+          "name": "metaaudit:claim:repository:observed",
+          "value": "https://github.com/serde-rs/serde"
+        },
+        {
+          "name": "metaaudit:claim:repository:source:registry",
+          "value": "https://crates.io/api/v1/crates/serde/1.0.219"
+        },
+        {
+          "name": "metaaudit:claim:repository:source:repository",
+          "value": "https://api.github.com/repos/serde-rs/serde"
+        },
+        {
+          "name": "metaaudit:claim:repository:notes",
+          "value": "repository exists at https://github.com/serde-rs/serde"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:claim_id",
+          "value": "crates:serde@1.0.219:version_tag"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:state",
+          "value": "match"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:confidence",
+          "value": "0.8"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:checked_at",
+          "value": "2026-01-01T00:00:00Z"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:method",
+          "value": "github-api 0.2.0"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:claimed",
+          "value": "1.0.219"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:observed",
+          "value": "v1.0.219"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:source:registry",
+          "value": "https://crates.io/api/v1/crates/serde/1.0.219"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:source:tag",
+          "value": "https://api.github.com/repos/serde-rs/serde/tags?per_page=100&page=1"
+        },
+        {
+          "name": "metaaudit:claim:version_tag:notes",
+          "value": "tag 'v1.0.219' exists in https://github.com/serde-rs/serde"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:claim_id",
+          "value": "crates:serde@1.0.219:provenance_attestation"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:state",
+          "value": "unavailable"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:confidence",
+          "value": "1.0"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:checked_at",
+          "value": "2026-01-01T00:00:00Z"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:method",
+          "value": "attestation-fetch 0.2.0"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:observed",
+          "value": "no attestation mechanism"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:source:registry",
+          "value": "https://crates.io/api/v1/crates/serde/1.0.219"
+        },
+        {
+          "name": "metaaudit:claim:provenance_attestation:notes",
+          "value": "crates publishes no provenance attestation mechanism; absence is not a mismatch"
+        }
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "bom-ref": "evidence:pypi:requests@2.32.3:license",
+      "subjects": [
+        "pkg:pypi/requests@2.32.3"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "metaaudit",
+          "version": "0.2.0"
+        }
+      },
+      "timestamp": "2026-01-01T00:00:00Z",
+      "text": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"pypi:requests@2.32.3:license\", \"claim_type\": \"license\", \"claimed_value\": \"Apache-2.0\", \"confidence\": 0.95, \"details\": {\"declared_expression\": \"Apache-2.0\", \"detected\": [{\"confidence\": 0.95, \"file\": \"LICENSE\", \"spdx_id\": \"Apache-2.0\"}], \"detector\": \"builtin\", \"files\": [\"LICENSE\"]}, \"ecosystem\": \"pypi\", \"method\": {\"tool\": \"builtin-license-detector\", \"version\": \"0.2.0\"}, \"notes\": \"declared 'Apache-2.0' (Apache-2.0) agrees with detected Apache-2.0 in LICENSE\", \"observed_value\": \"Apache-2.0\", \"package\": \"requests\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://pypi.org/pypi/requests/2.32.3/json\"}, {\"kind\": \"tag\", \"url\": \"https://api.github.com/repos/psf/requests/tags?per_page=100&page=1\"}, {\"kind\": \"repository\", \"url\": \"https://api.github.com/repos/psf/requests/contents?ref=v2.32.3\"}, {\"kind\": \"repository\", \"url\": \"https://raw.githubusercontent.com/psf/requests/v2.32.3/LICENSE\"}], \"state\": \"match\", \"version\": \"2.32.3\"}"
+    },
+    {
+      "bom-ref": "evidence:pypi:requests@2.32.3:repository",
+      "subjects": [
+        "pkg:pypi/requests@2.32.3"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "metaaudit",
+          "version": "0.2.0"
+        }
+      },
+      "timestamp": "2026-01-01T00:00:00Z",
+      "text": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"pypi:requests@2.32.3:repository\", \"claim_type\": \"repository\", \"claimed_value\": \"https://github.com/psf/requests\", \"confidence\": 1.0, \"details\": {\"archived\": false, \"default_branch\": \"main\"}, \"ecosystem\": \"pypi\", \"method\": {\"tool\": \"github-api\", \"version\": \"0.2.0\"}, \"notes\": \"repository exists at https://github.com/psf/requests\", \"observed_value\": \"https://github.com/psf/requests\", \"package\": \"requests\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://pypi.org/pypi/requests/2.32.3/json\"}, {\"kind\": \"repository\", \"url\": \"https://api.github.com/repos/psf/requests\"}], \"state\": \"match\", \"version\": \"2.32.3\"}"
+    },
+    {
+      "bom-ref": "evidence:pypi:requests@2.32.3:version_tag",
+      "subjects": [
+        "pkg:pypi/requests@2.32.3"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "metaaudit",
+          "version": "0.2.0"
+        }
+      },
+      "timestamp": "2026-01-01T00:00:00Z",
+      "text": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"pypi:requests@2.32.3:version_tag\", \"claim_type\": \"version_tag\", \"claimed_value\": \"2.32.3\", \"confidence\": 1.0, \"details\": {\"tag\": \"v2.32.3\", \"tag_url\": \"https://github.com/psf/requests/releases/tag/v2.32.3\", \"tags_listed\": 162, \"truncated\": false}, \"ecosystem\": \"pypi\", \"method\": {\"tool\": \"github-api\", \"version\": \"0.2.0\"}, \"notes\": \"tag 'v2.32.3' exists in https://github.com/psf/requests\", \"observed_value\": \"v2.32.3\", \"package\": \"requests\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://pypi.org/pypi/requests/2.32.3/json\"}, {\"kind\": \"tag\", \"url\": \"https://api.github.com/repos/psf/requests/tags?per_page=100&page=1\"}], \"state\": \"match\", \"version\": \"2.32.3\"}"
+    },
+    {
+      "bom-ref": "evidence:pypi:requests@2.32.3:provenance_attestation",
+      "subjects": [
+        "pkg:pypi/requests@2.32.3"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "metaaudit",
+          "version": "0.2.0"
+        }
+      },
+      "timestamp": "2026-01-01T00:00:00Z",
+      "text": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"pypi:requests@2.32.3:provenance_attestation\", \"claim_type\": \"provenance_attestation\", \"claimed_value\": null, \"confidence\": 0.9, \"ecosystem\": \"pypi\", \"method\": {\"tool\": \"attestation-fetch\", \"version\": \"0.2.0\"}, \"notes\": \"pypi registry publishes no attestation for requests@2.32.3; absence is not a mismatch\", \"observed_value\": \"no attestation published\", \"package\": \"requests\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://pypi.org/pypi/requests/2.32.3/json\"}], \"state\": \"unavailable\", \"version\": \"2.32.3\"}"
+    },
+    {
+      "bom-ref": "evidence:npm:lodash@4.17.21:license",
+      "subjects": [
+        "pkg:npm/lodash@4.17.21"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "metaaudit",
+          "version": "0.2.0"
+        }
+      },
+      "timestamp": "2026-01-01T00:00:00Z",
+      "text": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"npm:lodash@4.17.21:license\", \"claim_type\": \"license\", \"claimed_value\": \"MIT\", \"confidence\": 0.95, \"details\": {\"declared_expression\": \"MIT\", \"detected\": [{\"confidence\": 0.95, \"file\": \"LICENSE\", \"spdx_id\": \"MIT\"}], \"detector\": \"builtin\", \"files\": [\"LICENSE\"]}, \"ecosystem\": \"npm\", \"method\": {\"tool\": \"builtin-license-detector\", \"version\": \"0.2.0\"}, \"notes\": \"declared 'MIT' (MIT) agrees with detected MIT in LICENSE\", \"observed_value\": \"MIT\", \"package\": \"lodash\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://registry.npmjs.org/lodash/4.17.21\"}, {\"kind\": \"tag\", \"url\": \"https://api.github.com/repos/lodash/lodash/tags?per_page=100&page=1\"}, {\"kind\": \"repository\", \"url\": \"https://api.github.com/repos/lodash/lodash/contents?ref=4.17.21\"}, {\"kind\": \"repository\", \"url\": \"https://raw.githubusercontent.com/lodash/lodash/4.17.21/LICENSE\"}], \"state\": \"match\", \"version\": \"4.17.21\"}"
+    },
+    {
+      "bom-ref": "evidence:npm:lodash@4.17.21:repository",
+      "subjects": [
+        "pkg:npm/lodash@4.17.21"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "metaaudit",
+          "version": "0.2.0"
+        }
+      },
+      "timestamp": "2026-01-01T00:00:00Z",
+      "text": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"npm:lodash@4.17.21:repository\", \"claim_type\": \"repository\", \"claimed_value\": \"git+https://github.com/lodash/lodash.git\", \"confidence\": 1.0, \"details\": {\"archived\": false, \"default_branch\": \"main\"}, \"ecosystem\": \"npm\", \"method\": {\"tool\": \"github-api\", \"version\": \"0.2.0\"}, \"notes\": \"repository exists at https://github.com/lodash/lodash\", \"observed_value\": \"https://github.com/lodash/lodash\", \"package\": \"lodash\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://registry.npmjs.org/lodash/4.17.21\"}, {\"kind\": \"repository\", \"url\": \"https://api.github.com/repos/lodash/lodash\"}], \"state\": \"match\", \"version\": \"4.17.21\"}"
+    },
+    {
+      "bom-ref": "evidence:npm:lodash@4.17.21:version_tag",
+      "subjects": [
+        "pkg:npm/lodash@4.17.21"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "metaaudit",
+          "version": "0.2.0"
+        }
+      },
+      "timestamp": "2026-01-01T00:00:00Z",
+      "text": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"npm:lodash@4.17.21:version_tag\", \"claim_type\": \"version_tag\", \"claimed_value\": \"4.17.21\", \"confidence\": 0.8, \"details\": {\"tag\": \"4.17.21\", \"tag_url\": \"https://github.com/lodash/lodash/releases/tag/4.17.21\", \"tags_listed\": 300, \"truncated\": true}, \"ecosystem\": \"npm\", \"method\": {\"tool\": \"github-api\", \"version\": \"0.2.0\"}, \"notes\": \"tag '4.17.21' exists in https://github.com/lodash/lodash\", \"observed_value\": \"4.17.21\", \"package\": \"lodash\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://registry.npmjs.org/lodash/4.17.21\"}, {\"kind\": \"tag\", \"url\": \"https://api.github.com/repos/lodash/lodash/tags?per_page=100&page=1\"}], \"state\": \"match\", \"version\": \"4.17.21\"}"
+    },
+    {
+      "bom-ref": "evidence:npm:lodash@4.17.21:provenance_attestation",
+      "subjects": [
+        "pkg:npm/lodash@4.17.21"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "metaaudit",
+          "version": "0.2.0"
+        }
+      },
+      "timestamp": "2026-01-01T00:00:00Z",
+      "text": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"npm:lodash@4.17.21:provenance_attestation\", \"claim_type\": \"provenance_attestation\", \"claimed_value\": null, \"confidence\": 0.9, \"ecosystem\": \"npm\", \"method\": {\"tool\": \"attestation-fetch\", \"version\": \"0.2.0\"}, \"notes\": \"npm registry publishes no attestation for lodash@4.17.21; absence is not a mismatch\", \"observed_value\": \"no attestation published\", \"package\": \"lodash\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://registry.npmjs.org/lodash/4.17.21\"}], \"state\": \"unavailable\", \"version\": \"4.17.21\"}"
+    },
+    {
+      "bom-ref": "evidence:crates:serde@1.0.219:license",
+      "subjects": [
+        "pkg:cargo/serde@1.0.219"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "metaaudit",
+          "version": "0.2.0"
+        }
+      },
+      "timestamp": "2026-01-01T00:00:00Z",
+      "text": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"crates:serde@1.0.219:license\", \"claim_type\": \"license\", \"claimed_value\": \"MIT OR Apache-2.0\", \"confidence\": 0.95, \"details\": {\"declared_expression\": \"MIT OR Apache-2.0\", \"detected\": [{\"confidence\": 0.95, \"file\": \"LICENSE-APACHE\", \"spdx_id\": \"Apache-2.0\"}, {\"confidence\": 0.95, \"file\": \"LICENSE-MIT\", \"spdx_id\": \"MIT\"}], \"detector\": \"builtin\", \"files\": [\"LICENSE-APACHE\", \"LICENSE-MIT\"]}, \"ecosystem\": \"crates\", \"method\": {\"tool\": \"builtin-license-detector\", \"version\": \"0.2.0\"}, \"notes\": \"declared 'MIT OR Apache-2.0' (MIT OR Apache-2.0) agrees with detected Apache-2.0, MIT in LICENSE-APACHE, LICENSE-MIT\", \"observed_value\": \"Apache-2.0, MIT\", \"package\": \"serde\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://crates.io/api/v1/crates/serde/1.0.219\"}, {\"kind\": \"tag\", \"url\": \"https://api.github.com/repos/serde-rs/serde/tags?per_page=100&page=1\"}, {\"kind\": \"repository\", \"url\": \"https://api.github.com/repos/serde-rs/serde/contents?ref=v1.0.219\"}, {\"kind\": \"repository\", \"url\": \"https://raw.githubusercontent.com/serde-rs/serde/v1.0.219/LICENSE-APACHE\"}, {\"kind\": \"repository\", \"url\": \"https://raw.githubusercontent.com/serde-rs/serde/v1.0.219/LICENSE-MIT\"}], \"state\": \"match\", \"version\": \"1.0.219\"}"
+    },
+    {
+      "bom-ref": "evidence:crates:serde@1.0.219:repository",
+      "subjects": [
+        "pkg:cargo/serde@1.0.219"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "metaaudit",
+          "version": "0.2.0"
+        }
+      },
+      "timestamp": "2026-01-01T00:00:00Z",
+      "text": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"crates:serde@1.0.219:repository\", \"claim_type\": \"repository\", \"claimed_value\": \"https://github.com/serde-rs/serde\", \"confidence\": 1.0, \"details\": {\"archived\": false, \"default_branch\": \"master\"}, \"ecosystem\": \"crates\", \"method\": {\"tool\": \"github-api\", \"version\": \"0.2.0\"}, \"notes\": \"repository exists at https://github.com/serde-rs/serde\", \"observed_value\": \"https://github.com/serde-rs/serde\", \"package\": \"serde\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://crates.io/api/v1/crates/serde/1.0.219\"}, {\"kind\": \"repository\", \"url\": \"https://api.github.com/repos/serde-rs/serde\"}], \"state\": \"match\", \"version\": \"1.0.219\"}"
+    },
+    {
+      "bom-ref": "evidence:crates:serde@1.0.219:version_tag",
+      "subjects": [
+        "pkg:cargo/serde@1.0.219"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "metaaudit",
+          "version": "0.2.0"
+        }
+      },
+      "timestamp": "2026-01-01T00:00:00Z",
+      "text": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"crates:serde@1.0.219:version_tag\", \"claim_type\": \"version_tag\", \"claimed_value\": \"1.0.219\", \"confidence\": 0.8, \"details\": {\"tag\": \"v1.0.219\", \"tag_url\": \"https://github.com/serde-rs/serde/releases/tag/v1.0.219\", \"tags_listed\": 300, \"truncated\": true}, \"ecosystem\": \"crates\", \"method\": {\"tool\": \"github-api\", \"version\": \"0.2.0\"}, \"notes\": \"tag 'v1.0.219' exists in https://github.com/serde-rs/serde\", \"observed_value\": \"v1.0.219\", \"package\": \"serde\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://crates.io/api/v1/crates/serde/1.0.219\"}, {\"kind\": \"tag\", \"url\": \"https://api.github.com/repos/serde-rs/serde/tags?per_page=100&page=1\"}], \"state\": \"match\", \"version\": \"1.0.219\"}"
+    },
+    {
+      "bom-ref": "evidence:crates:serde@1.0.219:provenance_attestation",
+      "subjects": [
+        "pkg:cargo/serde@1.0.219"
+      ],
+      "annotator": {
+        "component": {
+          "type": "application",
+          "name": "metaaudit",
+          "version": "0.2.0"
+        }
+      },
+      "timestamp": "2026-01-01T00:00:00Z",
+      "text": "{\"checked_at\": \"2026-01-01T00:00:00Z\", \"claim_id\": \"crates:serde@1.0.219:provenance_attestation\", \"claim_type\": \"provenance_attestation\", \"claimed_value\": null, \"confidence\": 1.0, \"ecosystem\": \"crates\", \"method\": {\"tool\": \"attestation-fetch\", \"version\": \"0.2.0\"}, \"notes\": \"crates publishes no provenance attestation mechanism; absence is not a mismatch\", \"observed_value\": \"no attestation mechanism\", \"package\": \"serde\", \"schema_version\": \"1.0\", \"sources\": [{\"kind\": \"registry\", \"url\": \"https://crates.io/api/v1/crates/serde/1.0.219\"}], \"state\": \"unavailable\", \"version\": \"1.0.219\"}"
+    }
+  ]
+}

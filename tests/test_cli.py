@@ -189,3 +189,83 @@ def test_version_flag(capsys) -> None:
         main(["--version"])
     assert excinfo.value.code == 0
     assert "metaaudit" in capsys.readouterr().out
+
+
+def test_sbom_cyclonedx_stdout_offline(capsys) -> None:
+    code = main(
+        ["sbom", "pypi:requests@2.32.3", "--offline", REQUESTS_BUNDLE, "--spec", "cyclonedx-1.6", "--no-cache"]
+    )
+    captured = capsys.readouterr()
+    assert code == 0
+    document = json.loads(captured.out)
+    assert document["bomFormat"] == "CycloneDX"
+    assert document["specVersion"] == "1.6"
+    assert [component["purl"] for component in document["components"]] == ["pkg:pypi/requests@2.32.3"]
+    assert "4 claims checked" in captured.err
+
+
+def test_sbom_spdx_writes_out_file(tmp_path: Path, capsys) -> None:
+    out = tmp_path / "sbom.spdx.json"
+    code = main(
+        [
+            "sbom",
+            "pypi:requests@2.32.3",
+            "--offline",
+            REQUESTS_BUNDLE,
+            "--spec",
+            "spdx-3.0",
+            "--out",
+            str(out),
+            "--no-cache",
+        ]
+    )
+    captured = capsys.readouterr()
+    assert code == 0
+    assert captured.out == ""
+    assert f"wrote spdx-3.0 SBOM to {out}" in captured.err
+    document = json.loads(out.read_text(encoding="utf-8"))
+    assert document["@context"] == "https://spdx.org/rdf/3.0.1/spdx-context.jsonld"
+    packages = [element for element in document["@graph"] if element["type"] == "software_Package"]
+    assert packages[0]["externalIdentifier"][0]["identifier"] == "pkg:pypi/requests@2.32.3"
+
+
+def test_sbom_requires_targets(capsys) -> None:
+    assert main(["sbom"]) == 2
+    assert "no targets" in capsys.readouterr().err
+
+
+def test_sbom_reads_targets_from_input_file(tmp_path: Path, capsys) -> None:
+    targets = tmp_path / "targets.txt"
+    targets.write_text("pypi:requests@2.32.3\n", encoding="utf-8")
+    code = main(
+        ["sbom", "--input", str(targets), "--offline", REQUESTS_BUNDLE, "--spec", "cyclonedx-1.6", "--no-cache"]
+    )
+    captured = capsys.readouterr()
+    assert code == 0
+    assert json.loads(captured.out)["components"][0]["name"] == "requests"
+
+
+def test_sbom_exit_code_on_mismatch(monkeypatch, capsys) -> None:
+    from metaaudit.model import EvidenceRecord, Method, Source
+
+    record = EvidenceRecord(
+        claim_id="pypi:requests@2.32.3:license",
+        ecosystem="pypi",
+        package="requests",
+        version="2.32.3",
+        claim_type="license",
+        claimed_value="MIT",
+        observed_value="Apache-2.0",
+        state="mismatch",
+        sources=(Source("https://pypi.org/pypi/requests/2.32.3/json", "registry"),),
+        method=Method(tool="builtin-license-detector", version="0.2.0"),
+        checked_at="2026-01-01T00:00:00Z",
+        confidence=0.9,
+        notes="declared MIT does not match Apache-2.0",
+    )
+    monkeypatch.setattr("metaaudit.cli.run_audit", lambda *args, **kwargs: ([record], []))
+    code = main(["sbom", "pypi:requests@2.32.3", "--offline", REQUESTS_BUNDLE, "--no-cache"])
+    captured = capsys.readouterr()
+    assert code == 1
+    assert "1 mismatch" in captured.err
+    assert json.loads(captured.out)["components"][0]["name"] == "requests"
