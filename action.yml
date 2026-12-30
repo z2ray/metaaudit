@@ -1,0 +1,158 @@
+name: MetaAudit
+description: Audit package registry metadata against upstream evidence and emit a CycloneDX or SPDX SBOM.
+branding:
+  icon: shield
+  color: blue
+inputs:
+  targets:
+    description: Space-separated targets, e.g. "pypi:requests@2.32.3 npm:lodash@4.17.21 crates:serde@1.0.219".
+    required: false
+    default: ""
+  input-file:
+    description: File with one target per line (# comments allowed). Combined with "targets" when both are given.
+    required: false
+    default: ""
+  checks:
+    description: Comma-separated checks to run (default - all checks, see `metaaudit checks`).
+    required: false
+    default: ""
+  offline:
+    description: Path to an offline bundle directory created by `metaaudit bundle fetch`; no network is used.
+    required: false
+    default: ""
+  spec:
+    description: SBOM specification to emit (cyclonedx-1.6 or spdx-3.0).
+    required: false
+    default: cyclonedx-1.6
+  report:
+    description: Path of the SBOM document to write.
+    required: false
+    default: metaaudit-sbom.json
+  audit-report:
+    description: Path of the raw evidence records (JSON) to write.
+    required: false
+    default: metaaudit-evidence.json
+  fail-on-mismatch:
+    description: Fail the step (exit code 1) when at least one claim is a mismatch.
+    required: false
+    default: "true"
+  python-version:
+    description: Python version used to run MetaAudit.
+    required: false
+    default: "3.12"
+outputs:
+  report:
+    description: Path of the SBOM document that was written.
+    value: ${{ steps.run.outputs.report }}
+  mismatches:
+    description: Number of claims in state "mismatch".
+    value: ${{ steps.run.outputs.mismatches }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v7
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install MetaAudit
+      shell: bash
+      run: python -m pip install --disable-pip-version-check --quiet "${{ github.action_path }}"
+    - name: Run MetaAudit
+      id: run
+      shell: bash
+      env:
+        INPUT_TARGETS: ${{ inputs.targets }}
+        INPUT_FILE: ${{ inputs.input-file }}
+        INPUT_CHECKS: ${{ inputs.checks }}
+        INPUT_OFFLINE: ${{ inputs.offline }}
+        INPUT_SPEC: ${{ inputs.spec }}
+        INPUT_REPORT: ${{ inputs.report }}
+        INPUT_AUDIT_REPORT: ${{ inputs.audit-report }}
+        INPUT_FAIL_ON_MISMATCH: ${{ inputs.fail-on-mismatch }}
+      run: |
+        set -uo pipefail
+        if [ -z "$INPUT_TARGETS" ] && [ -z "$INPUT_FILE" ]; then
+          echo "::error::metaaudit: pass targets or input-file"
+          exit 2
+        fi
+        common=()
+        if [ -n "$INPUT_CHECKS" ]; then common+=(--checks "$INPUT_CHECKS"); fi
+        if [ -n "$INPUT_OFFLINE" ]; then common+=(--offline "$INPUT_OFFLINE"); fi
+        targets=()
+        if [ -n "$INPUT_TARGETS" ]; then read -r -a targets <<< "$INPUT_TARGETS"; fi
+
+        audit_cmd=(metaaudit audit --format json)
+        sbom_cmd=(metaaudit sbom --spec "$INPUT_SPEC" --out "$INPUT_REPORT")
+        if [ -n "$INPUT_FILE" ]; then
+          audit_cmd+=(--input "$INPUT_FILE")
+          sbom_cmd+=(--input "$INPUT_FILE")
+        fi
+        audit_cmd+=("${targets[@]}" "${common[@]}")
+        sbom_cmd+=("${targets[@]}" "${common[@]}")
+
+        set +e
+        "${audit_cmd[@]}" > "$INPUT_AUDIT_REPORT"
+        audit_code=$?
+        "${sbom_cmd[@]}" > /dev/null
+        sbom_code=$?
+        set -e
+
+        mismatches=$(python - "$INPUT_AUDIT_REPORT" <<'PY'
+        import json, sys
+        records = json.load(open(sys.argv[1], encoding="utf-8"))
+        print(sum(1 for record in records if record.get("state") == "mismatch"))
+        PY
+        )
+        echo "report=$INPUT_REPORT" >> "$GITHUB_OUTPUT"
+        echo "mismatches=$mismatches" >> "$GITHUB_OUTPUT"
+
+        python - "$INPUT_AUDIT_REPORT" "$INPUT_SPEC" "$INPUT_REPORT" "$INPUT_AUDIT_REPORT" <<'PY'
+        import json, os, sys
+        records = json.load(open(sys.argv[1], encoding="utf-8"))
+        spec, report, audit_report = sys.argv[2:5]
+        counts = {"match": 0, "mismatch": 0, "unavailable": 0}
+        for record in records:
+            counts[record.get("state", "unavailable")] = counts.get(record.get("state", "unavailable"), 0) + 1
+        lines = [
+            "## MetaAudit SBOM",
+            "",
+            f"- Spec: `{spec}`",
+            f"- SBOM: `{report}`",
+            f"- Evidence records: `{audit_report}`",
+            f"- {len(records)} claims checked: {counts['match']} match, {counts['mismatch']} mismatch, {counts['unavailable']} unavailable",
+            "",
+            "| claim | state | claimed | observed |",
+            "| --- | --- | --- | --- |",
+        ]
+        for record in records[:100]:
+            cells = [str(record.get(key) or "-").replace("|", "\\|").replace("\n", " ") for key in ("claim_id", "state", "claimed_value", "observed_value")]
+            lines.append("| " + " | ".join(cells) + " |")
+        if len(records) > 100:
+            lines.append(f"| _({len(records) - 100} more claims in the evidence file)_ | | | |")
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+            summary.write("\n".join(lines) + "\n")
+        PY
+
+        if [ "$sbom_code" -ne 0 ]; then exit "$sbom_code"; fi
+        if [ "$audit_code" -eq 2 ]; then exit 2; fi
+        if [ "$audit_code" -eq 1 ] && [ "$INPUT_FAIL_ON_MISMATCH" = "true" ]; then exit 1; fi
+        exit 0
+    - name: Append summary when the run failed
+      if: failure()
+      shell: bash
+      env:
+        INPUT_AUDIT_REPORT: ${{ inputs.audit-report }}
+      run: |
+        if [ -s "$INPUT_AUDIT_REPORT" ]; then
+          python - "$INPUT_AUDIT_REPORT" <<'PY'
+        import json, os, sys
+        records = json.load(open(sys.argv[1], encoding="utf-8"))
+        mismatches = [record for record in records if record.get("state") == "mismatch"]
+        if mismatches:
+            lines = ["## MetaAudit mismatches", "", "| claim | claimed | observed |", "| --- | --- | --- |"]
+            for record in mismatches:
+                cells = [str(record.get(key) or "-").replace("|", "\\|") for key in ("claim_id", "claimed_value", "observed_value")]
+                lines.append("| " + " | ".join(cells) + " |")
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                summary.write("\n".join(lines) + "\n")
+        PY
+        fi

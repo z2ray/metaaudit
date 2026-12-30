@@ -12,8 +12,8 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
         with:
           python-version: "3.13"
       - run: uv sync --extra dev
@@ -26,10 +26,73 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
         with:
           python-version: ${{ matrix.python-version }}
       - run: uv sync --extra dev
       # Tests run against recorded fixtures only; no network access is required.
       - run: uv run pytest -q
+
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run the composite action (CycloneDX)
+        id: cyclonedx
+        uses: ./
+        with:
+          targets: pypi:requests@2.32.3
+          offline: tests/fixtures/recorded/pypi-requests
+          spec: cyclonedx-1.6
+          report: metaaudit-cyclonedx.json
+          audit-report: metaaudit-evidence.json
+      - name: Run the composite action (SPDX 3.0, checks subset)
+        id: spdx
+        uses: ./
+        with:
+          targets: crates:serde@1.0.219
+          offline: tests/fixtures/recorded/crates-serde
+          spec: spdx-3.0
+          checks: license,repository
+          report: metaaudit-spdx.json
+          audit-report: metaaudit-evidence-spdx.json
+      - name: Assert the action outputs
+        env:
+          MISMATCHES_CDX: ${{ steps.cyclonedx.outputs.mismatches }}
+          REPORT_CDX: ${{ steps.cyclonedx.outputs.report }}
+          MISMATCHES_SPDX: ${{ steps.spdx.outputs.mismatches }}
+          REPORT_SPDX: ${{ steps.spdx.outputs.report }}
+        run: |
+          python - <<'PY'
+          import json, os
+
+          assert os.environ["REPORT_CDX"] == "metaaudit-cyclonedx.json"
+          assert os.environ["MISMATCHES_CDX"] == "0"
+          cdx = json.load(open("metaaudit-cyclonedx.json", encoding="utf-8"))
+          assert cdx["bomFormat"] == "CycloneDX"
+          assert cdx["specVersion"] == "1.6"
+          assert [c["purl"] for c in cdx["components"]] == ["pkg:pypi/requests@2.32.3"]
+          assert len(cdx["annotations"]) == 4
+          evidence = json.load(open("metaaudit-evidence.json", encoding="utf-8"))
+          assert len(evidence) == 4
+          assert all(r["state"] != "mismatch" for r in evidence)
+
+          assert os.environ["REPORT_SPDX"] == "metaaudit-spdx.json"
+          assert os.environ["MISMATCHES_SPDX"] == "0"
+          spdx = json.load(open("metaaudit-spdx.json", encoding="utf-8"))
+          assert spdx["@context"] == "https://spdx.org/rdf/3.0.1/spdx-context.jsonld"
+          packages = [e for e in spdx["@graph"] if e["type"] == "software_Package"]
+          assert [p["externalIdentifier"][0]["identifier"] for p in packages] == ["pkg:cargo/serde@1.0.219"]
+          evidence = json.load(open("metaaudit-evidence-spdx.json", encoding="utf-8"))
+          assert [r["claim_type"] for r in evidence] == ["license", "repository"]
+          print("MetaAudit action outputs verified")
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: metaaudit-sbom
+          path: |
+            metaaudit-cyclonedx.json
+            metaaudit-spdx.json
+            metaaudit-evidence.json
+            metaaudit-evidence-spdx.json
