@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "metaaudit",
+    "version": "0.1.0"
+  },
+  "saved_at": "2026-12-30T09:59:40Z",
+  "metadata": {
+    "kind": "metaaudit-bundle",
+    "created_at": "2026-12-30T09:59:40Z",
+    "targets": [
+      "pypi:requests@2.32.3"
+    ],
+    "checks": [
+      "license",
+      "repository",
+      "version_tag",
+      "provenance_attestation"
+    ],
+    "detector": "builtin"
+  },
+  "entries": {
+    "https://api.github.com/repos/psf/requests": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/psf/requests",
+      "blob": "f04fb7a1568bf500f2b6528302de42c7b96619b719ed1ccf79752674a1b2aaa4",
+      "fetched_at": "2026-12-30T09:59:38Z"
+    },
+    "https://api.github.com/repos/psf/requests/contents?ref=v2.32.3": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/psf/requests/contents?ref=v2.32.3",
+      "blob": "11a04e33eaff925f8be0b32498a1ab1e5a6f3ab668db31c8dfdeb7ee193c089e",
+      "fetched_at": "2026-12-30T09:59:40Z"
+    },
+    "https://api.github.com/repos/psf/requests/tags?per_page=100&page=1": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/psf/requests/tags?per_page=100&page=1",
+      "blob": "4348087bd94090779a62f8b7cc46ffbe473b88180465aafcad4127fb69ac7a39",
+      "fetched_at": "2026-12-30T09:59:39Z"
+    },
+    "https://api.github.com/repos/psf/requests/tags?per_page=100&page=2": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/psf/requests/tags?per_page=100&page=2",
+      "blob": "e9a9d9e4bea73d02be2150b837f127cda864f369541a37fef49f55aae60246ab",
+      "fetched_at": "2026-12-30T09:59:39Z"
+    },
+    "https://pypi.org/integrity/requests/2.32.3/requests-2.32.3-py3-none-any.whl/provenance": {
+      "status": 404,
+      "content_type": "application/json",
+      "final_url": "https://pypi.org/integrity/requests/2.32.3/requests-2.32.3-py3-none-any.whl/provenance",
+      "blob": "1b94a130c32d93fc7e1e01bba0b1aeb460d844c1c9808af0b3485ddf884b2a05",
+      "fetched_at": "2026-12-30T09:59:37Z"
+    },
+    "https://pypi.org/integrity/requests/2.32.3/requests-2.32.3.tar.gz/provenance": {
+      "status": 404,
+      "content_type": "application/json",
+      "final_url": "https://pypi.org/integrity/requests/2.32.3/requests-2.32.3.tar.gz/provenance",
+      "blob": "94146f8eb06acaa48756ddba9a7262de11a724d42201d99a8bfa76ce79c28cfe",
+      "fetched_at": "2026-12-30T09:59:37Z"
+    },
+    "https://pypi.org/pypi/requests/2.32.3/json": {
+      "status": 200,
+      "content_type": "application/json",
+      "final_url": "https://pypi.org/pypi/requests/2.32.3/json",
+      "blob": "f5190fe51e5a5d086db03fb57ce8c0f778fa53437808e164662a41f4da2f0c2f",
+      "fetched_at": "2026-12-30T09:59:36Z"
+    },
+    "https://raw.githubusercontent.com/psf/requests/v2.32.3/LICENSE": {
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/psf/requests/v2.32.3/LICENSE",
+      "blob": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "fetched_at": "2026-12-30T09:59:40Z"
+    }
+  }
+}

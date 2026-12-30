@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "metaaudit",
+    "version": "0.1.0"
+  },
+  "saved_at": "2026-12-30T09:59:58Z",
+  "metadata": {
+    "kind": "metaaudit-bundle",
+    "created_at": "2026-12-30T09:59:58Z",
+    "targets": [
+      "pypi:twine@6.0.0"
+    ],
+    "checks": [
+      "license",
+      "repository",
+      "version_tag",
+      "provenance_attestation"
+    ],
+    "detector": "builtin"
+  },
+  "entries": {
+    "https://api.github.com/repos/pypa/twine": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/pypa/twine",
+      "blob": "bc2042fe22873ac375b4671c6d168dfe728de4989360a275923d4be794ac763b",
+      "fetched_at": "2026-12-30T09:59:55Z"
+    },
+    "https://api.github.com/repos/pypa/twine/contents?ref=6.0.0": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/pypa/twine/contents?ref=6.0.0",
+      "blob": "de2f240739e41c62dae18273ea1d46b8df29655c3d7a908ad3330a3b9426b9bf",
+      "fetched_at": "2026-12-30T09:59:57Z"
+    },
+    "https://api.github.com/repos/pypa/twine/tags?per_page=100&page=1": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/pypa/twine/tags?per_page=100&page=1",
+      "blob": "4f50e9464b005e978572e4dbba01287745122396a3edc7478a57cbbf6eae9344",
+      "fetched_at": "2026-12-30T09:59:56Z"
+    },
+    "https://pypi.org/integrity/twine/6.0.0/twine-6.0.0.tar.gz/provenance": {
+      "status": 200,
+      "content_type": "application/json",
+      "final_url": "https://pypi.org/integrity/twine/6.0.0/twine-6.0.0.tar.gz/provenance",
+      "blob": "2ce0fbfbcbc2134c78cfadc3ff88934442032fbf51ec4b9b2e80b0aad3c1f4e4",
+      "fetched_at": "2026-12-30T09:59:58Z"
+    },
+    "https://pypi.org/pypi/twine/6.0.0/json": {
+      "status": 200,
+      "content_type": "application/json",
+      "final_url": "https://pypi.org/pypi/twine/6.0.0/json",
+      "blob": "972965faa1d8a5741f8576c3ea3a5a19070104e4034d4ab3c7a27957bf15d5bb",
+      "fetched_at": "2026-12-30T09:59:54Z"
+    },
+    "https://raw.githubusercontent.com/pypa/twine/6.0.0/LICENSE": {
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/pypa/twine/6.0.0/LICENSE",
+      "blob": "14ed54990120efea26042269885df36e1b53db858bf04b40c8cfc8c5e12f6fb1",
+      "fetched_at": "2026-12-30T09:59:57Z"
+    }
+  }
+}

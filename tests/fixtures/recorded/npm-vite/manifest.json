@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "metaaudit",
+    "version": "0.1.0"
+  },
+  "saved_at": "2026-12-30T09:59:54Z",
+  "metadata": {
+    "kind": "metaaudit-bundle",
+    "created_at": "2026-12-30T09:59:54Z",
+    "targets": [
+      "npm:vite@8.4.6"
+    ],
+    "checks": [
+      "license",
+      "repository",
+      "version_tag",
+      "provenance_attestation"
+    ],
+    "detector": "builtin"
+  },
+  "entries": {
+    "https://api.github.com/repos/vitejs/vite": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/vitejs/vite",
+      "blob": "bf24731536f2db124f6d6b617b08138b191ca9dbfa3cc54f8c583e6edb66369e",
+      "fetched_at": "2026-12-30T09:59:50Z"
+    },
+    "https://api.github.com/repos/vitejs/vite/contents/packages/vite?ref=v8.4.6": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/vitejs/vite/contents/packages/vite?ref=v8.4.6",
+      "blob": "d1969440ffe69d5b5a817bd2820eb9a09521735280427a9ebb86d386744a6f1b",
+      "fetched_at": "2026-12-30T09:59:53Z"
+    },
+    "https://api.github.com/repos/vitejs/vite/tags?per_page=100&page=1": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/vitejs/vite/tags?per_page=100&page=1",
+      "blob": "df4f1c137ab23cc94d3404418b293c18746bca3d144a0f992cce7cea60145ad3",
+      "fetched_at": "2026-12-30T09:59:51Z"
+    },
+    "https://api.github.com/repos/vitejs/vite/tags?per_page=100&page=2": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/vitejs/vite/tags?per_page=100&page=2",
+      "blob": "fae1299610adef07de3330bdf0a4a40777fda0cea82db3b90357b0ece638b2a9",
+      "fetched_at": "2026-12-30T09:59:51Z"
+    },
+    "https://api.github.com/repos/vitejs/vite/tags?per_page=100&page=3": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/vitejs/vite/tags?per_page=100&page=3",
+      "blob": "dba0aa6a1068bed989d66348ec4520ba789f75ee6ed1063b92ddd97c60bb93af",
+      "fetched_at": "2026-12-30T09:59:52Z"
+    },
+    "https://raw.githubusercontent.com/vitejs/vite/v8.4.6/packages/vite/LICENSE.md": {
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/vitejs/vite/v8.4.6/packages/vite/LICENSE.md",
+      "blob": "32176de26c02f99a2f1b3e0a7f4c2bdc48b267ca54d08c3c4f95ab8a1376d56d",
+      "fetched_at": "2026-12-30T09:59:53Z"
+    },
+    "https://registry.npmjs.org/-/npm/v1/attestations/vite@8.4.6": {
+      "status": 200,
+      "content_type": "application/json",
+      "final_url": "https://registry.npmjs.org/-/npm/v1/attestations/vite@8.4.6",
+      "blob": "26a9951d1baec4f013b9d57cdbdb60ad6ba088e40c15245c727b6c716f2b7da3",
+      "fetched_at": "2026-12-30T09:59:54Z"
+    },
+    "https://registry.npmjs.org/vite/8.4.6": {
+      "status": 200,
+      "content_type": "application/json",
+      "final_url": "https://registry.npmjs.org/vite/8.4.6",
+      "blob": "7efb2935387522a28e50459f32cec567ce686544981849af0bdbd8881e10d4c7",
+      "fetched_at": "2026-12-30T09:59:50Z"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "metaaudit",
+    "version": "0.1.0"
+  },
+  "saved_at": "2026-12-30T09:59:44Z",
+  "metadata": {
+    "kind": "metaaudit-bundle",
+    "created_at": "2026-12-30T09:59:44Z",
+    "targets": [
+      "npm:lodash@4.17.21"
+    ],
+    "checks": [
+      "license",
+      "repository",
+      "version_tag",
+      "provenance_attestation"
+    ],
+    "detector": "builtin"
+  },
+  "entries": {
+    "https://api.github.com/repos/lodash/lodash": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/lodash/lodash",
+      "blob": "85a1bdd950ade74ec4c2a91e56e87ac9f9d4713616287cdc297fa010f5a2f6af",
+      "fetched_at": "2026-12-30T09:59:42Z"
+    },
+    "https://api.github.com/repos/lodash/lodash/contents?ref=4.17.21": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/lodash/lodash/contents?ref=4.17.21",
+      "blob": "9d6b74043dc83c6d412b7b9a783112eea5124e211c3d896838efa8a0595da702",
+      "fetched_at": "2026-12-30T09:59:44Z"
+    },
+    "https://api.github.com/repos/lodash/lodash/tags?per_page=100&page=1": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/lodash/lodash/tags?per_page=100&page=1",
+      "blob": "80326dba1300030034bc4b5434c2ed2ae215417b709194b3f9e0f6dd1880dc17",
+      "fetched_at": "2026-12-30T09:59:42Z"
+    },
+    "https://api.github.com/repos/lodash/lodash/tags?per_page=100&page=2": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/lodash/lodash/tags?per_page=100&page=2",
+      "blob": "3ed716c9089e8f0846084efc25e0a3e8a998bfeb08ac02ef81a29ea69af4b2a6",
+      "fetched_at": "2026-12-30T09:59:43Z"
+    },
+    "https://api.github.com/repos/lodash/lodash/tags?per_page=100&page=3": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/lodash/lodash/tags?per_page=100&page=3",
+      "blob": "473513546f9a2c793f7f5bbf92f99f33ec4d7100bdcd13ac8633ef73b9ccd89a",
+      "fetched_at": "2026-12-30T09:59:43Z"
+    },
+    "https://raw.githubusercontent.com/lodash/lodash/4.17.21/LICENSE": {
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/lodash/lodash/4.17.21/LICENSE",
+      "blob": "f71e8ed126b46346494aad5486874cd8f0aafe95092ed67d2e3cb6110f939abc",
+      "fetched_at": "2026-12-30T09:59:44Z"
+    },
+    "https://registry.npmjs.org/lodash/4.17.21": {
+      "status": 200,
+      "content_type": "application/json",
+      "final_url": "https://registry.npmjs.org/lodash/4.17.21",
+      "blob": "49938fac33dc7eccdadce7f837a054cc4ae2c6bb965ee547065bf3146b7414b8",
+      "fetched_at": "2026-12-30T09:59:41Z"
+    }
+  }
+}

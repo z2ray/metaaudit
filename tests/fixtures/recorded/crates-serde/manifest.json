@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "metaaudit",
+    "version": "0.1.0"
+  },
+  "saved_at": "2026-12-30T09:59:49Z",
+  "metadata": {
+    "kind": "metaaudit-bundle",
+    "created_at": "2026-12-30T09:59:49Z",
+    "targets": [
+      "crates:serde@1.0.219"
+    ],
+    "checks": [
+      "license",
+      "repository",
+      "version_tag",
+      "provenance_attestation"
+    ],
+    "detector": "builtin"
+  },
+  "entries": {
+    "https://api.github.com/repos/serde-rs/serde": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/serde-rs/serde",
+      "blob": "c775bf67b2a74d3918d9f0453bb7224c1d2920cd3af1f00a1064cf81a43040bd",
+      "fetched_at": "2026-12-30T09:59:46Z"
+    },
+    "https://api.github.com/repos/serde-rs/serde/contents?ref=v1.0.219": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/serde-rs/serde/contents?ref=v1.0.219",
+      "blob": "37046d6b72e896817f1897564b741177adc1faa932adb7e2ca84461fda018081",
+      "fetched_at": "2026-12-30T09:59:48Z"
+    },
+    "https://api.github.com/repos/serde-rs/serde/tags?per_page=100&page=1": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/serde-rs/serde/tags?per_page=100&page=1",
+      "blob": "ead12f99ed7f0842b482f2b751b869d6a8a051fa21a0e9ea7b5315f244cefa8e",
+      "fetched_at": "2026-12-30T09:59:46Z"
+    },
+    "https://api.github.com/repos/serde-rs/serde/tags?per_page=100&page=2": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/serde-rs/serde/tags?per_page=100&page=2",
+      "blob": "932171836ac3bd8ce988dead8244a492539bb34ae43e10f9bb31361246a34954",
+      "fetched_at": "2026-12-30T09:59:47Z"
+    },
+    "https://api.github.com/repos/serde-rs/serde/tags?per_page=100&page=3": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.github.com/repos/serde-rs/serde/tags?per_page=100&page=3",
+      "blob": "b8faae868f1670246f6445b389aff1a75a523fdaf63436f1fc406efd50dc9ef2",
+      "fetched_at": "2026-12-30T09:59:47Z"
+    },
+    "https://crates.io/api/v1/crates/serde/1.0.219": {
+      "status": 200,
+      "content_type": "application/json",
+      "final_url": "https://crates.io/api/v1/crates/serde/1.0.219",
+      "blob": "706ca42d06a8bb0122370992bfe73ab5572558e32298feeb5e60450e9620999b",
+      "fetched_at": "2026-12-30T09:59:45Z"
+    },
+    "https://raw.githubusercontent.com/serde-rs/serde/v1.0.219/LICENSE-APACHE": {
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/serde-rs/serde/v1.0.219/LICENSE-APACHE",
+      "blob": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "fetched_at": "2026-12-30T09:59:48Z"
+    },
+    "https://raw.githubusercontent.com/serde-rs/serde/v1.0.219/LICENSE-MIT": {
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/serde-rs/serde/v1.0.219/LICENSE-MIT",
+      "blob": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "fetched_at": "2026-12-30T09:59:49Z"
+    }
+  }
+}
